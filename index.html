@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventuras Globales - Tu Puerta al Mundo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS para mantener consistencia */
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #48cae4;
+            --accent-color: #00b4d8;
+            --dark-color: #03045e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(3, 4, 94, 0.8), rgba(3, 4, 94, 0.8)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Secciones generales */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Destinos Populares */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .destination-content {
+            padding: 20px;
+        }
+
+        .destination-location {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .destination-location i {
+            margin-right: 8px;
+        }
+
+        .destination-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .destination-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Servicios */
+        .services {
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        /* Sección de Párrafos */
+        .paragraphs-section {
+            background-color: white;
+        }
+
+        .paragraph-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .paragraph-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .paragraph-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .paragraph-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Sección de Listas */
+        .lists-section {
+            background-color: var(--light-color);
+        }
+
+        .lists-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .list-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .list-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .styled-list {
+            list-style: none;
+        }
+
+        .styled-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .styled-list li:last-child {
+            border-bottom: none;
+        }
+
+        .styled-list li i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+
+        /* Sección de Videos */
+        .videos-section {
+            background-color: white;
+        }
+
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-box {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-content {
+            padding: 20px;
+        }
+
+        .video-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Testimonios */
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+        }
+
+        /* Contacto */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: inherit;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--dark-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Aventuras Globales</a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#videos">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tu Puerta al Mundo</h1>
+                <p>Descubre destinos increíbles y vive experiencias que transformarán tu vida. En Aventuras Globales creemos que viajar es más que visitar lugares: es crear recuerdos inolvidables.</p>
+                <a href="#destinos" class="btn">Explorar Destinos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinos Populares -->
+    <section id="destinos">
+        <div class="container">
+            <h2 class="section-title">Destinos Populares</h2>
+            <div class="destinations-grid">
+                <!-- Destino 1 -->
+                <div class="destination-card">
+                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-content">
+                        <div class="destination-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Francia</span>
+                        </div>
+                        <h3 class="destination-title">París</h3>
+                        <p class="destination-description">La ciudad del amor y la Torre Eiffel. Descubre la magia de sus calles, museos y gastronomía.</p>
+                        <a href="#" class="btn btn-secondary">Ver Paquetes</a>
+                    </div>
+                </div>
+
+                <!-- Destino 2 -->
+                <div class="destination-card">
+                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-content">
+                        <div class="destination-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Italia</span>
+                        </div>
+                        <h3 class="destination-title">Roma</h3>
+                        <p class="destination-description">Historia y cultura en cada rincón. Explora el Coliseo, el Vaticano y la deliciosa cocina italiana.</p>
+                        <a href="#" class="btn btn-secondary">Ver Paquetes</a>
+                    </div>
+                </div>
+
+                <!-- Destino 3 -->
+                <div class="destination-card">
+                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1540959733332-8a43da9fd935?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-content">
+                        <div class="destination-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Japón</span>
+                        </div>
+                        <h3 class="destination-title">Tokio</h3>
+                        <p class="destination-description">Tradición japonesa y tecnología futurista. Sumérgete en una cultura fascinante y vibrante.</p>
+                        <a href="#" class="btn btn-secondary">Ver Paquetes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Vuelos Internacionales</h3>
+                    <p>Las mejores tarifas en vuelos nacionales e internacionales</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Hospedaje</h3>
+                    <p>Hoteles seleccionados para garantizar tu comodidad</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Excursiones Guiadas</h3>
+                    <p>Descubre cada destino con guías expertos locales</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Asistencia 24/7</h3>
+                    <p>Soporte personalizado durante todo tu viaje</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Párrafos -->
+    <section class="paragraphs-section" id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Sobre Aventuras Globales</h2>
+            <div class="paragraph-container">
+                <div class="paragraph-box">
+                    <h3>Nuestra Historia</h3>
+                    <p>Aventuras Globales nació en 2010 con la visión de hacer que los viajes sean accesibles y memorables para todos. Comenzamos como una pequeña agencia local y, gracias a nuestra pasión por crear experiencias únicas, hemos crecido hasta convertirnos en una de las agencias de viajes más confiables del país.</p>
+                    <p>Hoy en día, contamos con un equipo de más de 40 profesionales apasionados por los viajes, trabajando incansablemente para ofrecerte las mejores experiencias en los destinos más fascinantes del mundo.</p>
+                </div>
+                
+                <div class="paragraph-box">
+                    <h3>Nuestra Misión</h3>
+                    <p>En Aventuras Globales, nuestra misión es simple pero poderosa: crear experiencias inolvidables que conecten a las personas con el mundo. Creemos que cada viaje es una oportunidad para crecer, aprender y crear recuerdos que durarán toda la vida.</p>
+                    <p>Nos esforzamos por ofrecer no solo viajes, sino experiencias completas que estimulen todos los sentidos, desde la planificación hasta el regreso a casa.</p>
+                </div>
+                
+                <div class="paragraph-box">
+                    <h3>Nuestro Compromiso</h3>
+                    <p>Como empresa comprometida con el turismo responsable, trabajamos con proveedores locales, promovemos el respeto por las culturas y el medio ambiente, e implementamos prácticas sostenibles en todos nuestros servicios.</p>
+                    <p>Además, nos aseguramos de que cada viaje contribuya positivamente a las comunidades locales, fomentando un turismo ético y consciente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Listas -->
+    <section class="lists-section">
+        <div class="container">
+            <h2 class="section-title">Próximos Destinos</h2>
+            <div class="lists-container">
+                <div class="list-box">
+                    <h3>Europa</h3>
+                    <ul class="styled-list">
+                        <li><i class="fas fa-plane-departure"></i> París, Francia - 15 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Roma, Italia - 22 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Barcelona, España - 29 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Atenas, Grecia - 5 Agosto</li>
+                        <li><i class="fas fa-plane-departure"></i> Londres, Reino Unido - 12 Agosto</li>
+                        <li><i class="fas fa-plane-departure"></i> Amsterdam, Países Bajos - 19 Agosto</li>
+                    </ul>
+                </div>
+                
+                <div class="list-box">
+                    <h3>América y Asia</h3>
+                    <ul class="styled-list">
+                        <li><i class="fas fa-plane-departure"></i> Nueva York, USA - 15 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Tokio, Japón - 22 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Galápagos, Ecuador - 29 Julio</li>
+                        <li><i class="fas fa-plane-departure"></i> Bangkok, Tailandia - 5 Agosto</li>
+                        <li><i class="fas fa-plane-departure"></i> Machu Picchu, Perú - 12 Agosto</li>
+                        <li><i class="fas fa-plane-departure"></i> Bali, Indonesia - 19 Agosto</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Videos -->
+    <section class="videos-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">Descubre el Mundo</h2>
+            <div class="videos-container">
+                <div class="video-box">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/Scxs7L0vhZ4" title="Video de viajes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-content">
+                        <h3>Destinos Increíbles</h3>
+                        <p>Descubre los lugares más fascinantes que puedes visitar con Aventuras Globales</p>
+                    </div>
+                </div>
+                
+                <div class="video-box">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/PSnSo9kYlH4" title="Consejos de viaje" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-content">
+                        <h3>Consejos para Viajeros</h3>
+                        <p>Aprende cómo prepararte para tu próxima aventura con nuestros expertos</p>
+                    </div>
+                </div>
+                
+                <div class="video-box">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/B9Ca7dNvQ4g" title="Cultura y viajes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-content">
+                        <h3>Culturas del Mundo</h3>
+                        <p>Sumérgete en las tradiciones y costumbres de diferentes países</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo Que Dicen Nuestros Viajeros</h2>
+            <div class="testimonials-slider">
+                <!-- Testimonio 1 -->
+                <div class="testimonial active">
+                    <div class="testimonial-img" style="background-image: url('https://randomuser.me/api/portraits/women/32.jpg');"></div>
+                    <p class="testimonial-text">"Mi viaje a París con Aventuras Globales fue increíble. Todo estuvo perfectamente organizado y pude disfrutar sin preocupaciones. Definitivamente los recomiendo."</p>
+                    <h4 class="testimonial-author">María González</h4>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="testimonial">
+                    <div class="testimonial-img" style="background-image: url('https://randomuser.me/api/portraits/men/54.jpg');"></div>
+                    <p class="testimonial-text">"La experiencia en Japón fue fascinante. Los guías locales conocían todos los secretos y nos llevaron a lugares que no aparecen en las guías turísticas tradicionales."</p>
+                    <h4 class="testimonial-author">Carlos Rodríguez</h4>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="testimonial">
+                    <div class="testimonial-img" style="background-image: url('https://randomuser.me/api/portraits/women/67.jpg');"></div>
+                    <p class="testimonial-text">"Viajar a las Islas Galápagos fue un sueño hecho realidad. Aventuras Globales cuidó cada detalle para que fuera una experiencia inolvidable y respetuosa con el medio ambiente."</p>
+                    <h4 class="testimonial-author">Laura Martínez</h4>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <div class="slider-dot active" data-index="0"></div>
+                <div class="slider-dot" data-index="1"></div>
+                <div class="slider-dot" data-index="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>¿Listo para tu próxima aventura?</h3>
+                    <p>Estamos aquí para ayudarte a planificar el viaje de tus sueños. Contáctanos para cualquier consulta sobre destinos, paquetes o servicios personalizados.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Av. Amazonas N34-451 y Av. Atahualpa, Quito</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+593 2 234 5678</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@aventurasglobales.com</span>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.785685373789!2d-78.4898889250187!3d-0.1804352353218194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59a8e0cbb25a7%3A0x7a9e37e0b1d5b0b1!2sQuito%2C%20Ecuador!5e0!3m2!1ses!2sus!4v1690234567890!5m2!1ses!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Aventuras Globales</h4>
+                    <p>Tu puerta al mundo. Creando experiencias de viaje inolvidables desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#destinos">Destinos</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Destinos Populares</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">París, Francia</a></li>
+                        <li><a href="#">Roma, Italia</a></li>
+                        <li><a href="#">Tokio, Japón</a></li>
+                        <li><a href="#">Galápagos, Ecuador</a></li>
+                        <li><a href="#">Nueva York, USA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Suscríbete</h4>
+                    <p>Recibe ofertas exclusivas y novedades sobre destinos.</p>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                        </div>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Aventuras Globales | Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el menú hamburguesa
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // JavaScript para el slider de testimonios
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+
+        // Cambio automático cada 5 segundos
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Cerrar menú al hacer clic en un enlace (en dispositivos móviles)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
