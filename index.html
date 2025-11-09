@@ -691,7 +691,7 @@
             <div class="destinations-grid">
                 <!-- Destino 1 -->
                 <div class="destination-card">
-                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-img" style="background-image: url('Imagenes/Paris.jpg');"></div>
                     <div class="destination-content">
                         <div class="destination-location">
                             <i class="fas fa-map-marker-alt"></i>
@@ -705,7 +705,7 @@
 
                 <!-- Destino 2 -->
                 <div class="destination-card">
-                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-img" style="background-image: url('Imagenes/Roma.webp');"></div>
                     <div class="destination-content">
                         <div class="destination-location">
                             <i class="fas fa-map-marker-alt"></i>
@@ -719,7 +719,7 @@
 
                 <!-- Destino 3 -->
                 <div class="destination-card">
-                    <div class="destination-img" style="background-image: url('https://images.unsplash.com/photo-1540959733332-8a43da9fd935?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="destination-img" style="background-image: url('Imagenes/Tokio.webp');"></div>
                     <div class="destination-content">
                         <div class="destination-location">
                             <i class="fas fa-map-marker-alt"></i>
@@ -903,6 +903,170 @@
             </div>
         </div>
     </section>
+    <!-- FORMULARIO DE RESERVA DE VIAJES -->
+<section class="booking-section" id="reserva">
+    <div class="container">
+        <h2 class="section-title">Reserva Tu Viaje</h2>
+        <div class="booking-container">
+            <!-- Formulario con método POST -->
+            <form action="procesar_reserva.php" method="POST">
+                
+                <!-- Información Personal -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre_completo" class="form-label required-field">Nombre Completo</label>
+                        <input type="text" id="nombre_completo" name="nombre_completo" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label required-field">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono" class="form-label required-field">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cedula" class="form-label required-field">Cédula de Identidad</label>
+                        <input type="text" id="cedula" name="cedula" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_nacimiento" class="form-label required-field">Fecha de Nacimiento</label>
+                        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ciudad" class="form-label required-field">Ciudad de Residencia</label>
+                        <input type="text" id="ciudad" name="ciudad" class="form-control" required>
+                    </div>
+                </div>
+                
+                <!-- Información del Viaje -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="destino_seleccionado" class="form-label required-field">Destino</label>
+                        <select id="destino_seleccionado" name="destino_seleccionado" class="form-select" required>
+                            <option value="">Selecciona un destino</option>
+                            <option value="paris">París, Francia - 15 Julio</option>
+                            <option value="roma">Roma, Italia - 22 Julio</option>
+                            <option value="tokio">Tokio, Japón - 29 Julio</option>
+                            <option value="barcelona">Barcelona, España - 5 Agosto</option>
+                            <option value="nueva_york">Nueva York, USA - 12 Agosto</option>
+                            <option value="galapagos">Galápagos, Ecuador - 19 Agosto</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha_salida" class="form-label required-field">Fecha de Salida</label>
+                        <input type="date" id="fecha_salida" name="fecha_salida" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numero_viajeros" class="form-label required-field">Número de Viajeros</label>
+                        <select id="numero_viajeros" name="numero_viajeros" class="form-select" required>
+                            <option value="">Selecciona cantidad</option>
+                            <option value="1">1 viajero</option>
+                            <option value="2">2 viajeros</option>
+                            <option value="3">3 viajeros</option>
+                            <option value="4">4 viajeros</option>
+                            <option value="5">5+ viajeros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipo_paquete" class="form-label required-field">Tipo de Paquete</label>
+                        <select id="tipo_paquete" name="tipo_paquete" class="form-select" required>
+                            <option value="">Selecciona tipo</option>
+                            <option value="basico">Básico - $800</option>
+                            <option value="estandar">Estándar - $1,200</option>
+                            <option value="premium">Premium - $1,800</option>
+                            <option value="lujo">Lujo - $2,500</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Preferencias de Viaje -->
+                <div class="form-group form-full-width">
+                    <label for="tipo_viaje" class="form-label">Tipo de Viaje Preferido</label>
+                    <select id="tipo_viaje" name="tipo_viaje" class="form-select">
+                        <option value="">Selecciona tus preferencias</option>
+                        <option value="aventura">Aventura y Naturaleza</option>
+                        <option value="cultural">Cultural e Histórico</option>
+                        <option value="playa">Playa y Relax</option>
+                        <option value="ciudad">Ciudad y Compras</option>
+                        <option value="gastronomico">Gastronómico</option>
+                    </select>
+                </div>
+                
+                <div class="form-group form-full-width">
+                    <label for="acompanantes" class="form-label">Información de Acompañantes</label>
+                    <textarea id="acompanantes" name="acompanantes" class="form-control" placeholder="Nombres, edades y relación de las personas que te acompañarán"></textarea>
+                </div>
+                
+                <div class="form-group form-full-width">
+                    <label for="requerimientos_especiales" class="form-label">Requerimientos Especiales</label>
+                    <textarea id="requerimientos_especiales" name="requerimientos_especiales" class="form-control" placeholder="Ej: Alergias alimenticias, necesidades especiales, restricciones dietéticas, etc."></textarea>
+                </div>
+                
+                <!-- Método de Pago -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="metodo_pago" class="form-label required-field">Método de Pago</label>
+                        <select id="metodo_pago" name="metodo_pago" class="form-select" required>
+                            <option value="">Selecciona método</option>
+                            <option value="tarjeta_credito">Tarjeta de Crédito</option>
+                            <option value="tarjeta_debito">Tarjeta de Débito</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="numero_tarjeta" class="form-label">Número de Tarjeta</label>
+                        <input type="text" id="numero_tarjeta" name="numero_tarjeta" class="form-control" placeholder="XXXX-XXXX-XXXX-XXXX">
+                    </div>
+                </div>
+                
+                <!-- Términos y Condiciones -->
+                <div class="form-group form-full-width">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="terminos_condiciones" name="terminos_condiciones" required>
+                        <label for="terminos_condiciones" class="required-field">Acepto los términos y condiciones del viaje</label>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="politica_privacidad" name="politica_privacidad" required>
+                        <label for="politica_privacidad" class="required-field">Acepto la política de privacidad</label>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="seguro_viaje" name="seguro_viaje">
+                        <label for="seguro_viaje">Deseo contratar seguro de viaje (+$150)</label>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Deseo recibir información sobre próximos destinos y ofertas</label>
+                    </div>
+                </div>
+                
+                <!-- Botón de Envío -->
+                <div class="form-group form-full-width" style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn">Confirmar Reserva</button>
+                </div>
+                
+                <p class="form-note">* Campos obligatorios. Te contactaremos para confirmar tu reserva y detalles de pago.</p>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- FIN DEL FORMULARIO -->
 
     <!-- Contacto -->
     <section class="contact" id="contacto">
@@ -942,6 +1106,9 @@
             </div>
         </div>
     </section>
+
+
+
 
     <!-- Footer -->
     <footer>
@@ -998,45 +1165,7 @@
         </div>
     </footer>
 
-    <script>
-        // JavaScript para el menú hamburguesa
-        document.querySelector('.hamburger').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
 
-        // JavaScript para el slider de testimonios
-        const testimonials = document.querySelectorAll('.testimonial');
-        const dots = document.querySelectorAll('.slider-dot');
-        let currentTestimonial = 0;
-
-        function showTestimonial(index) {
-            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
-            dots.forEach(dot => dot.classList.remove('active'));
-            
-            testimonials[index].classList.add('active');
-            dots[index].classList.add('active');
-            currentTestimonial = index;
-        }
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                showTestimonial(index);
-            });
-        });
-
-        // Cambio automático cada 5 segundos
-        setInterval(() => {
-            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-            showTestimonial(currentTestimonial);
-        }, 5000);
-
-        // Cerrar menú al hacer clic en un enlace (en dispositivos móviles)
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('.nav-links').classList.remove('active');
-            });
-        });
-    </script>
 </body>
 </html>
 
